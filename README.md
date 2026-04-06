@@ -1,86 +1,41 @@
-# Task List - Sistema de Gestion de Tareas
+# Task List
 
-## Analisis Arquitectonico
+## 1. Arquitectura
 
-### 1. Tipo de Arquitectura
+Capas separadas: Frontend (React) -> Backend (FastAPI) -> Base de datos (PostgreSQL)
 
-El proyecto usa una arquitectura de capas (Layered Architecture) con separacion cliente-servidor:
-
-```
-Frontend (React) <--HTTP--> Backend (FastAPI) <--SQL--> PostgreSQL
-```
-
-**Backend:** Arquitectura por capas
-- routes/ -> recibe peticiones HTTP
-- schemas/ -> valida datos de entrada/salida
-- models/ -> define estructura de la base de datos
-- database.py -> maneja conexion a PostgreSQL
-
-**Frontend:** Arquitectura basada en componentes
-- components/ -> piezas reutilizables de UI
-- pages/ -> pantallas completas
-- api/ -> funciones para llamar al backend
-
-### 2. Modulos y Componentes
+## 2. Modulos
 
 **Backend:**
-| Archivo | Funcion |
-|---------|---------|
-| main.py | Configura FastAPI y registra rutas |
-| database.py | Conexion a PostgreSQL con SQLAlchemy |
-| models/task.py | Modelo Task con campos: id, title, description, status, priority |
-| schemas/task.py | Validacion con Pydantic (TaskCreate, TaskUpdate, TaskOut) |
-| routes/tasks.py | Endpoints CRUD: GET, POST, PUT, DELETE |
+- main.py - inicia el servidor
+- database.py - conexion a la DB
+- models/task.py - estructura de la tabla
+- schemas/task.py - validacion de datos
+- routes/tasks.py - endpoints CRUD
 
 **Frontend:**
-| Archivo | Funcion |
-|---------|---------|
-| App.js | Punto de entrada, renderiza TasksPage |
-| api/tasks.js | Llamadas HTTP al backend |
-| components/TaskForm.jsx | Formulario para crear tareas |
-| components/TaskItem.jsx | Muestra una tarea individual |
-| components/TaskList.jsx | Lista tareas con filtros |
-| components/Modal.jsx | Modal de confirmacion |
-| pages/TasksPage.jsx | Pagina principal, maneja estado |
+- api/tasks.js - llamadas al backend
+- components/TaskForm.jsx - formulario
+- components/TaskItem.jsx - una tarea
+- components/TaskList.jsx - lista de tareas
+- components/Modal.jsx - confirmacion
+- pages/TasksPage.jsx - pagina principal
 
-### 3. Mejoras Arquitectonicas Propuestas
+## 3. Mejoras propuestas
 
-**Backend:**
-- Agregar capa de servicios (services/) para separar logica de negocio de las rutas
-- Implementar repositorios para abstraer acceso a datos
-- Agregar manejo de excepciones centralizado
-- Incluir tests unitarios
+- Agregar capa de servicios en backend
+- Agregar tests
+- Dockerizar
+- Manejo de estado global en frontend si crece
 
-**Frontend:**
-- Agregar manejo de estado global (Context o Zustand) si crece la app
-- Crear custom hooks para reutilizar logica (useTask, useModal)
-- Separar constantes y configuracion en archivos aparte
-- Agregar tests con React Testing Library
-
-**General:**
-- Dockerizar la aplicacion
-- Variables de entorno para frontend (API_URL)
-- Agregar logging en backend
-- Implementar autenticacion si se requiere multiusuario
-
-## Tecnologias
-
-- **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, PostgreSQL
-- **Frontend:** React, Tailwind CSS
-- **Base de datos:** PostgreSQL (local con pgAdmin)
-
-## Como ejecutar
+## Ejecutar
 
 ```bash
 # Backend
 cd backend
-.\env\Scripts\activate
 uvicorn main:app --reload
 
 # Frontend
 cd frontend
 npm start
 ```
-
-Backend corre en http://localhost:8000
-Frontend corre en http://localhost:3000
