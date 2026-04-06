@@ -21,13 +21,6 @@ Capas separadas: Frontend (React) -> Backend (FastAPI) -> Base de datos (Postgre
 - components/Modal.jsx - confirmacion
 - pages/TasksPage.jsx - pagina principal
 
-## 3. Mejoras propuestas
-
-- Agregar capa de servicios en backend
-- Agregar tests
-- Dockerizar
-- Manejo de estado global en frontend si crece
-
 ## Ejecutar
 
 ```bash
