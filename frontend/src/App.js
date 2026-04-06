@@ -1,7 +1,7 @@
-import Dashboard from "./pages/Dashboard";
+import TasksPage from "./pages/TasksPage";
 
 function App() {
-  return <Dashboard />;
+  return <TasksPage />;
 }
 
 export default App;
